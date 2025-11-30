@@ -1,0 +1,131 @@
+<?php
+// ---------- PHP: GET FORM DATA ----------
+$name = $age = $email = $phone = $address = "";
+$submitted = false;
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name    = htmlspecialchars($_POST["name"]);
+    $age     = htmlspecialchars($_POST["age"]);
+    $email   = htmlspecialchars($_POST["email"]);
+    $phone   = htmlspecialchars($_POST["phone"]);
+    $address = htmlspecialchars($_POST["address"]);
+    $submitted = true;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Information Display</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #e9f3ff;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 500px;
+        margin: 30px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0066ff;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        background: #0066ff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #004cc5;
+    }
+
+    .info-box {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f0f7ff;
+        border-left: 5px solid #007bff;
+        border-radius: 8px;
+    }
+
+    .info-box p {
+        font-size: 16px;
+        margin: 8px 0;
+    }
+</style>
+
+<script>
+function validateForm() {
+    let name = document.forms["infoForm"]["name"].value;
+    let age = document.forms["infoForm"]["age"].value;
+
+    if (name.trim() === "") {
+        alert("Please enter your name.");
+        return false;
+    }
+    if (age <= 0) {
+        alert("Please enter a valid age.");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Personal Information Form</h2>
+
+    <form name="infoForm" method="POST" onsubmit="return validateForm()">
+
+        <label>Full Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="1" required>
+
+        <label>Email Address:</label>
+        <input type="email" name="email" required>
+
+        <label>Mobile Number:</label>
+        <input type="text" name="phone" required>
+
+        <label>Address:</label>
+        <textarea name="address" rows="3" required></textarea>
+
+        <button type="submit">Submit Information</button>
+    </form>
+
+
+</div>
+
+</body>
+</html>
